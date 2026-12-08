@@ -41,13 +41,6 @@ if (!window._flutter) {
 _flutter.buildConfig = {"engineRevision":"a804b261645ef8c13eb3d5c44a5c2fb0340c5539","wasmHashes":{"canvaskit.wasm":"fbed517a43e82452404446683f00f2e876d835aed84410695759e67b6bb01cd3","chromium/canvaskit.wasm":"ae8ff1d858140f7b1300ced3fa89fb8c9dce0a400a0f4f1e11f6dcfb3315fdcf","skwasm.wasm":"e540fd5e8303b7b68ec2718cb49e9c421f8ade3075b15e02a7059a62654df9a1","skwasm_heavy.wasm":"565f5cc1cca6ab120f11934b105f01fec4b58b480c82e0889dca93af8e6f8635","webparagraph/canvaskit.wasm":"0ce1b05082efdc8529550e8a01f6ff0593972d55525035010e26f5600aa9f254","wimp.wasm":"e924eaafd801d41e017d178f3fd5cf8a417f641fe35c9ed34a4e1d7582283e0c"},"builds":[{"compileTarget":"dart2wasm","renderer":"skwasm","mainWasmPath":"main.dart.wasm","jsSupportRuntimePath":"main.dart.mjs"},{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"}],"useLocalCanvasKit":true};
 
 
-// Only the wasm build plays the game right: the dice and the seed hashes
-// wrap at 64 bits (lib/core/rng.dart, lib/core/stable_hash.dart), and
-// JavaScript numbers do not. `flutter build web --wasm` builds a JS
-// fallback all the same; tool/build_web_demo.dart deletes it and this
-// drops it from the config, so a browser without WasmGC gets the card in
-// index.html instead of a game with other dice. The probe is the one the
-// Flutter loader uses for supportsWasmGC.
 (function () {
   const wasmGc = (() => {
     try {
@@ -76,24 +69,12 @@ _flutter.buildConfig = {"engineRevision":"a804b261645ef8c13eb3d5c44a5c2fb0340c55
     .load({
       config: {
         hostElement: app,
-        // GitHub Pages sends no cross-origin isolation headers, so the
-        // renderer runs on one thread; that is expected, not a fault.
         suppressMultithreadingWarning: true,
-        // The loader runs skwasm only on Blink unless told otherwise. With
-        // the JS build gone, Safari, every browser on iOS (all WebKit) and
-        // Firefox had no build left and got the card, WasmGC or not. The
-        // build ships skwasm_heavy for them, with its own ICU data and
-        // image codecs, and the loader picks it there by itself.
         wasmAllowList: { blink: true, gecko: true, webkit: true, unknown: true },
       },
     })
     .catch((error) => {
       console.error(error);
-      // Only a browser no build fits is too old (no WebGL, say). Anything
-      // else is a file that did not load: a dropped connection, or the
-      // minute in which GitHub Pages switches to a new build, when the
-      // loader can fetch a file that the edge no longer has. A reload
-      // fixes those, so the card says so instead of blaming the browser.
       const noBuild = String(error?.message ?? error).includes(
         'could not find a build compatible',
       );
