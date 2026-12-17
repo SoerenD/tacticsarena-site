@@ -18,4 +18,6 @@ The original hosts could be searched but could not be downloaded from this works
 - Kenney: https://github.com/Calinou/kenney-interface-sounds/tree/master/addons/kenney_interface_sounds
 - JaggedStone: https://github.com/jwvhewitt/gearhead-caramel/blob/2fa903da3afc134b03a5f4cc6e026a41942e0824/soundfx/magical_1.ogg
 
-All four shipped clips are Ogg Vorbis at 44.1 kHz. They contain no music or voice.
+The four recorded clips are Ogg Vorbis at 44.1 kHz. They contain no music or voice.
+
+The Legendary reveal (legendary.ogg) is an original 4.07 second stereo cue synthesized at 44.1 kHz. A rising sweep cuts to a brief hush before the gold flash at 1.328 seconds. A layered drum hit, metallic ring and wordless choir follow. All voices and effects are synthesized.
