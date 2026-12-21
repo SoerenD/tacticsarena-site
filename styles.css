@@ -403,10 +403,41 @@ section + section::before {
   color: var(--muted-dim);
 }
 
-@media (min-width: 880px) {
-  #units .grid-3 { grid-template-columns: repeat(3, 1fr); }
-  /* Seven units: the last one alone in its row sits in the middle. */
-  #units .grid-3 > .unit:last-child:nth-child(3n + 1) { grid-column: 2; }
+/* Eight units: two or four in a row, never a short last row. */
+@media (min-width: 620px) { #units .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { #units .grid-3 { grid-template-columns: repeat(4, 1fr); } }
+
+/* The four Legendary units: a fight on the left, their cards on the right. */
+.legend { margin-top: clamp(2.6rem, 5vw, 3.8rem); }
+.legend-head { text-align: center; margin-bottom: clamp(1.6rem, 3vw, 2.2rem); }
+.legend-head h3 { font-size: clamp(1.4rem, 2.6vw, 1.8rem); margin-bottom: 0.7rem; }
+.legend-head p { color: var(--muted); max-width: 62ch; margin-inline: auto; text-wrap: balance; }
+.legend-body { display: grid; gap: clamp(1.4rem, 3vw, 2.2rem); }
+@media (min-width: 1000px) {
+  .legend-body { grid-template-columns: 0.9fr 1.1fr; }
+  /* The picture takes the height of the cards beside it. */
+  .legend-body .shot { height: 100%; object-fit: cover; }
+}
+.legend-cards { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.card.legendary { border-color: rgba(224, 165, 42, 0.7); border-top-color: var(--gold-lit); }
+.card.legendary::after { border-color: rgba(224, 165, 42, 0.6); }
+.shot {
+  width: 100%;
+  border: 1px solid var(--rim-dark);
+  box-shadow: var(--lift), inset 0 0 0 1px rgba(224, 165, 42, 0.18);
+  clip-path: polygon(
+    20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 20px),
+    calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px), 0 20px);
+}
+
+/* A screenshot of the game, in the same frame as the trailer. */
+.phone {
+  width: min(340px, 78vw);
+  margin: 0 auto;
+  border: 1px solid var(--rim-dark);
+  border-top-color: var(--rim);
+  border-radius: 18px;
+  box-shadow: var(--lift);
 }
 
 /* Which pick when: the rows of round one and the counters from round two. */
